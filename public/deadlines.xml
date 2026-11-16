@@ -31,5 +31,6 @@
   <deadline date="2026-11-14" time="8:00" kind="assignment" title="GA4" part="Question 3 | Session 3" />
   
   <deadline date="2026-11-15" time="23:59" kind="assignment" title="GA4" part="Overall deadline" />
+  <deadline date="2026-11-27" time="23:59" kind="assignment" title="GA5" part="Overall deadline" />
   <deadline date="2026-11-17" time="23:59" kind="project" title="Project 1" part="Overall deadline" />
 </deadlines>
