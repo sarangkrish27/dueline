@@ -30,6 +30,7 @@ function parseXml(text) {
       kind: el.getAttribute('kind') || 'assignment',
       title: el.getAttribute('title') || '',
       part: el.getAttribute('part') || '',
+      note: (el.getAttribute('note') || '').trim(),
       marks: el.getAttribute('marks') || '',
       url: /^https?:\/\//.test(el.getAttribute('url') || '') ? el.getAttribute('url') : '',
     }
@@ -208,6 +209,7 @@ function toggleTheme() {
                   <template v-else>{{ r.title }}</template>
                 </h4>
                 <p v-if="r.part" class="card-part">{{ r.part }}</p>
+                <p v-if="r.note" class="deadline-note">{{ r.note }}</p>
                 <p v-if="r.marks" class="card-marks">{{ r.marks }} {{ r.marks == 1 ? 'mark' : 'marks' }}</p>
               </article>
             </div>
@@ -231,6 +233,7 @@ function toggleTheme() {
                     <template v-else>{{ r.title }}</template>
                   </h4>
                   <p v-if="r.part" class="card-part">{{ r.part }}</p>
+                  <p v-if="r.note" class="deadline-note">{{ r.note }}</p>
                   <p v-if="r.marks" class="card-marks">{{ r.marks }} {{ r.marks == 1 ? 'mark' : 'marks' }}</p>
                 </article>
               </div>
@@ -245,6 +248,7 @@ function toggleTheme() {
         <div v-for="(d, i) in nextItems" :key="i" class="mini" :class="'k-' + d.kind">
           <div class="mini-title">{{ d.title }}</div>
           <div v-if="d.part" class="mini-part">{{ d.part }}</div>
+          <p v-if="d.note" class="deadline-note">{{ d.note }}</p>
           <div class="mini-left">{{ left(d) }}</div>
         </div>
       </aside>

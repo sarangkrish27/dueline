@@ -20,7 +20,7 @@ TDS deadlines are phased. Some questions of a graded assignment close this Sunda
 One line per deadline:
 
 ```xml
-<deadline date="2026-10-25" time="23:59" kind="assignment" title="GA3" part="Questions 1–6" />
+<deadline date="2026-10-25" time="23:59" kind="assignment" title="GA3" part="Questions 1–6" note="Show your working for Question 2." />
 ```
 
 | Attribute | Meaning |
@@ -30,6 +30,7 @@ One line per deadline:
 | `kind` | `assignment` or `project` |
 | `title` | e.g. `GA3`, `Project 1` |
 | `part` | which questions or phase (optional) |
+| `note` | optional text shown only for this deadline. Omit it or leave it blank to hide the note |
 
 Commit and push, and Vercel redeploys. Entries with the same title, date and time are shown once. An entry with an invalid date or time is skipped, and a warning naming it appears in the browser console.
 

@@ -115,6 +115,7 @@ h1 {
 .card-title a { text-decoration: none; }
 .card-title a:hover { text-decoration: underline; }
 .card-part { margin: 0; font-size: 0.9375rem; opacity: 0.92; }
+.deadline-note { margin: 0; font-size: 0.875rem; overflow-wrap: anywhere; }
 .card-marks { margin: auto 0 0; padding-top: 8px; font-size: 0.8125rem; font-weight: 500; }
 
 .past { margin-top: 36px; }
