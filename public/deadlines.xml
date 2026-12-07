@@ -24,11 +24,10 @@
   <deadline id="2026-t3-project-1-questions-9-session-2" date="2026-11-15" time="8:00" kind="project" title="Project 1" part="Questions 9 | Session 2" />
   <deadline id="2026-t3-project-1-questions-9-session-3" date="2026-11-15" time="20:00" kind="project" title="Project 1" part="Questions 9 | Session 3" />
 
- <deadline date="2026-12-6" time="23:59" kind="project" title="Project 2" part="Question | Participation Guess" />
-  <deadline date="2026-12-8" time="23:59" kind="project" title="Project 2" part="Question | Form a Group" />
-  <deadline date="2026-12-12" time="23:59" kind="project" title="Project 2" part="Question | Split the Marks" note="NOTE: Opens after forming group" />
-  
-  
+  <deadline id="2026-t3-project-2-question-participation-guess" date="2026-12-6" time="23:59" kind="project" title="Project 2" part="Question | Participation Guess" />
+  <deadline id="2026-t3-project-2-question-form-a-group" date="2026-12-8" time="23:59" kind="project" title="Project 2" part="Question | Form a Group" />
+  <deadline id="2026-t3-project-2-question-split-the-marks" date="2026-12-12" time="23:59" kind="project" title="Project 2" part="Question | Split the Marks" note="NOTE: Opens after forming group" />
+  <deadline id="deadline-f83141dc-61e0-4b3d-b8d4-a9df0f301212" kind="project" title="Project 2" date="2026-12-13" time="23:59" part="Participation Guess 2"/>
 
 
 
