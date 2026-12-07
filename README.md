@@ -8,6 +8,15 @@ A small, quiet website that lists upcoming TDS (Tools in Data Science, IIT Madra
 
 TDS deadlines are phased. Some questions of a graded assignment close this Sunday, the rest next week, and a single project question can have two phases a few days apart. They are easy to lose track of. Dueline puts them in one list, soonest first, with a "Next up" line and a countdown.
 
+## Using the checklist
+
+- **Upcoming** shows unfinished deadlines in IST, soonest first. Yellow marks take-home projects and orange marks graded assignments. Choose **All**, **Assignments**, or **Projects** to filter this list.
+- **Next up** highlights the first deadline in the selected view. Its countdown turns red when 24 hours or less remain.
+- **Mark done** moves that question or phase to **Completed**. If you checked it by mistake, choose **Undo**. It returns to **Upcoming** if it is still open, or to **Earlier deadlines** if its deadline has passed.
+- **Earlier deadlines** is a read-only list of past deadlines you haven’t marked done.
+
+Your checklist is saved in this browser on this device. Clearing the site’s data resets it. Another browser or device has its own checklist.
+
 ## How it works
 
 - Vue 3 + Vite, no backend and no database.
@@ -17,7 +26,7 @@ TDS deadlines are phased. Some questions of a graded assignment close this Sunda
 
 ## Editing `deadlines.xml`
 
-One line per deadline:
+Add one element per question or phase inside the `<deadlines>` element in [public/deadlines.xml](public/deadlines.xml). When copying an entry to create a new deadline, give the copy a fresh `id`. When rescheduling an existing deadline, keep its original `id` so students retain their progress.
 
 ```xml
 <deadline id="2026-t3-ga3-q1-6" date="2026-10-25" time="23:59" kind="assignment" title="GA3" part="Questions 1–6" note="Show your working for Question 2." />
@@ -32,8 +41,10 @@ One line per deadline:
 | `title` | e.g. `GA3`, `Project 1` |
 | `part` | which questions or phase (optional) |
 | `note` | optional text shown only for this deadline. Omit it or leave it blank to hide the note |
+| `marks` | Optional mark value displayed on the card |
+| `url` | Optional HTTP or HTTPS course link opened from the card title |
 
-Commit and push, and Vercel redeploys. Entries with the same title, date and time are shown once. An entry with an invalid date or time is skipped, and a warning naming it appears in the browser console.
+Commit and push, and Vercel redeploys. Entries with the same title, part, date and time are shown once. An entry with an invalid date or time is skipped, and a warning naming it appears in the browser console.
 
 ## Run locally
 
