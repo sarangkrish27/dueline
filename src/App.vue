@@ -1,19 +1,51 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
+import DeadlineCard from './DeadlineCard.vue'
+
 const TZ = 'Asia/Kolkata'
 const items = ref([])
 const error = ref('')
 const loaded = ref(false)
 const now = ref(new Date())
 const filter = ref('all')
+const completed = ref(new Set())
+const storageUnavailable = ref(false)
+const progressPrefix = 'dueline:done:'
 let timer
+
+function readProgress() {
+  try {
+    completed.value = new Set(items.value.filter(d => localStorage.getItem(progressPrefix + d.id) === '1').map(d => d.id))
+  } catch {
+    storageUnavailable.value = true
+  }
+}
+
+function saveFlag(key, enabled) {
+  try {
+    if (enabled) localStorage.setItem(key, '1')
+    else localStorage.removeItem(key)
+  } catch {
+    storageUnavailable.value = true
+  }
+}
+
+function setCompleted(id, checked) {
+  if (checked) completed.value.add(id)
+  else completed.value.delete(id)
+  saveFlag(progressPrefix + id, checked)
+}
+
+function syncProgress(event) {
+  if (!event.key || event.key.startsWith(progressPrefix)) readProgress()
+}
 
 const KINDS = { assignment: 'Graded assignment', project: 'Take-home project' }
 const FILTERS = [
   ['all', 'All'],
-  ['assignment', 'Graded assignments'],
-  ['project', 'Take-home projects'],
+  ['assignment', 'Assignments'],
+  ['project', 'Projects'],
 ]
 
 function parseXml(text) {
@@ -23,13 +55,16 @@ function parseXml(text) {
     const pad = (n) => String(n).padStart(2, '0')
     const date = (el.getAttribute('date') || '').trim().split('-').map(pad).join('-')
     const time = (el.getAttribute('time') || '23:59').trim().split(':').map(pad).join(':')
+    const title = el.getAttribute('title') || ''
+    const part = el.getAttribute('part') || ''
     return {
+      id: el.getAttribute('id')?.trim() || JSON.stringify([title, part, date, time]),
       date,
       time,
       due: new Date(`${date}T${time}:00+05:30`),
       kind: el.getAttribute('kind') || 'assignment',
-      title: el.getAttribute('title') || '',
-      part: el.getAttribute('part') || '',
+      title,
+      part,
       note: (el.getAttribute('note') || '').trim(),
       marks: el.getAttribute('marks') || '',
       url: /^https?:\/\//.test(el.getAttribute('url') || '') ? el.getAttribute('url') : '',
@@ -43,6 +78,7 @@ async function load(url) {
 }
 
 onMounted(async () => {
+  window.addEventListener('storage', syncProgress)
   timer = setInterval(() => (now.value = new Date()), 60_000)
   let list = []
   try {
@@ -61,57 +97,41 @@ onMounted(async () => {
   return seen.has(k) ? false : (seen.add(k), true)
 })
     .sort((a, b) => a.due - b.due)
+  readProgress()
   loaded.value = true
 })
-onUnmounted(() => clearInterval(timer))
+onUnmounted(() => {
+  clearInterval(timer)
+  window.removeEventListener('storage', syncProgress)
+})
 
 const todayStr = computed(() => now.value.toLocaleDateString('en-CA', { timeZone: TZ }))
 const dayDiff = (dateStr) =>
   Math.round((Date.parse(dateStr + 'T00:00:00Z') - Date.parse(todayStr.value + 'T00:00:00Z')) / 864e5)
 
-function group(list) {
-  const map = new Map()
-  for (const d of list) {
-    if (!map.has(d.date)) map.set(d.date, [])
-    map.get(d.date).push(d)
-  }
-  return [...map].map(([date, rows]) => ({
-    date,
-    rows,
-    label: new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', {
-      weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC',
-    }),
-    diff: dayDiff(date),
-  }))
-}
-
-const matches = (d) => filter.value === 'all' || d.kind === filter.value
-const upcoming = computed(() => group(items.value.filter((d) => d.due >= now.value && matches(d))))
-const past = computed(() => group(items.value.filter((d) => d.due < now.value && matches(d))).reverse())
-const pastCount = computed(() => past.value.reduce((n, d) => n + d.rows.length, 0))
-const upcomingCount = computed(() => items.value.filter((d) => d.due >= now.value).length)
-
-// Every deadline on the same day as the next one.
-const nextItems = computed(() => {
-  const first = items.value.find((d) => d.due >= now.value)
-  return first ? items.value.filter((d) => d.due >= now.value && d.date === first.date) : []
-})
-const next = computed(() => nextItems.value[0])
+const unfinished = computed(() => items.value.filter(d => !completed.value.has(d.id)))
+const upcoming = computed(() => unfinished.value.filter(d => d.due >= now.value && (filter.value === 'all' || d.kind === filter.value)))
+const earlier = computed(() => unfinished.value.filter(d => d.due < now.value).reverse())
+const finished = computed(() => items.value.filter(d => completed.value.has(d.id)).reverse())
 
 function rel(diff) {
   if (diff === 0) return 'Today'
   if (diff === 1) return 'Tomorrow'
-  if (diff === -1) return 'Yesterday'
-  return diff > 0 ? `In ${diff} days` : `${-diff} days ago`
+  return `In ${diff} days`
 }
 function clock(d) {
   return d.due.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: TZ }).toUpperCase()
 }
+const dayInMs = 24 * 60 * 60 * 1000
+function withinDay(d) {
+  return d.due - now.value <= dayInMs
+}
+
 function left(d) {
+  if (!withinDay(d)) return rel(dayDiff(d.date))
   const mins = Math.round((d.due - now.value) / 60000)
   if (mins < 60) return `${mins} min left`
-  if (mins < 1440) return `${Math.floor(mins / 60)} h ${mins % 60} min left`
-  return `${rel(dayDiff(d.date)).toLowerCase()}, ${clock(d)}`
+  return `${Math.floor(mins / 60)} h ${mins % 60} min left`
 }
 
 const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -172,87 +192,46 @@ function toggleTheme() {
       </div>
     </header>
 
-    <div class="layout">
-      <main>
-        <p class="kicker">Tools in Data Science · IIT Madras BS</p>
-        <h1>Never miss a TDS deadline again</h1>
+    <main>
+      <header class="masthead">
+        <p>Tools in Data Science <span> / </span> IIT Madras BS</p>
+        <h1>What’s due?</h1>
+      </header>
 
-        <div class="pills">
-          <button
-            v-for="[key, text] in FILTERS"
-            :key="key"
-            type="button"
-            class="pill"
-            :aria-pressed="filter === key"
-            @click="filter = key"
-          >{{ text }}</button>
-        </div>
-
-        <p v-if="error" class="error">{{ error }}</p>
-
-        <template v-if="loaded && !error">
-          <p v-if="!upcoming.length" class="empty">Nothing due here right now.</p>
-
-          <section v-for="day in upcoming" :key="day.date" class="day">
-            <h3 class="day-head">
-              {{ day.label }}
-              <span class="chip" :class="{ soon: day.diff <= 1 }">{{ rel(day.diff) }}</span>
-            </h3>
-            <div class="cards">
-              <article v-for="(r, i) in day.rows" :key="i" class="card" :class="'k-' + r.kind">
-                <div class="card-top">
-                  <span class="kind">{{ KINDS[r.kind] || r.kind }}</span>
-                  <time class="time" :datetime="r.date + 'T' + r.time">{{ clock(r) }}</time>
-                </div>
-                <h4 class="card-title">
-                  <a v-if="r.url" :href="r.url" target="_blank" rel="noopener">{{ r.title }}</a>
-                  <template v-else>{{ r.title }}</template>
-                </h4>
-                <p v-if="r.part" class="card-part">{{ r.part }}</p>
-                <p v-if="r.note" class="deadline-note">{{ r.note }}</p>
-                <p v-if="r.marks" class="card-marks">{{ r.marks }} {{ r.marks == 1 ? 'mark' : 'marks' }}</p>
-              </article>
+      <p v-if="error" class="empty">{{ error }}</p>
+      <div v-else-if="loaded" class="board">
+        <section class="schedule" aria-labelledby="upcoming-title">
+          <div class="section-head">
+            <h2 id="upcoming-title">Upcoming <small>{{ upcoming.length }}</small></h2>
+            <div class="filters" role="group" aria-label="Filter upcoming deadlines">
+              <button v-for="[key, text] in FILTERS" :key="key" type="button"
+                :aria-pressed="filter === key" @click="filter = key">{{ text }}</button>
             </div>
-          </section>
+          </div>
+          <p v-if="!upcoming.length" class="empty">No upcoming {{ filter === 'all' ? 'deadlines' : filter + ' deadlines' }}.</p>
+          <DeadlineCard v-for="(r, i) in upcoming" :key="r.id" :r="r"
+            :kind-label="KINDS[r.kind] || r.kind" :clock-label="clock(r)"
+            :urgent="i === 0 && withinDay(r)"
+            :next-label="i === 0 ? 'Next up · ' + left(r) : ''" @change="setCompleted(r.id, true)" />
+        </section>
 
-          <details v-if="past.length" class="past">
-            <summary>Earlier ({{ pastCount }})</summary>
-            <section v-for="day in past" :key="day.date" class="day">
-              <h3 class="day-head">
-                {{ day.label }}
-                <span class="chip">{{ rel(day.diff) }}</span>
-              </h3>
-              <div class="cards">
-                <article v-for="(r, i) in day.rows" :key="i" class="card" :class="'k-' + r.kind">
-                  <div class="card-top">
-                    <span class="kind">{{ KINDS[r.kind] || r.kind }}</span>
-                    <time class="time" :datetime="r.date + 'T' + r.time">{{ clock(r) }}</time>
-                  </div>
-                  <h4 class="card-title">
-                    <a v-if="r.url" :href="r.url" target="_blank" rel="noopener">{{ r.title }}</a>
-                    <template v-else>{{ r.title }}</template>
-                  </h4>
-                  <p v-if="r.part" class="card-part">{{ r.part }}</p>
-                  <p v-if="r.note" class="deadline-note">{{ r.note }}</p>
-                  <p v-if="r.marks" class="card-marks">{{ r.marks }} {{ r.marks == 1 ? 'mark' : 'marks' }}</p>
-                </article>
-              </div>
-            </section>
-          </details>
-        </template>
-      </main>
+        <aside class="completed" aria-labelledby="completed-title">
+          <h2 id="completed-title">Completed <small>{{ finished.length }}</small></h2>
+          <p v-if="!finished.length" class="empty">Deadlines you mark done will appear here.</p>
+          <DeadlineCard v-for="r in finished" :key="r.id" :r="r" done
+            :kind-label="KINDS[r.kind] || r.kind" :clock-label="clock(r)" @change="setCompleted(r.id, false)" />
+          <p class="storage-note">{{ storageUnavailable
+            ? 'Browser storage is unavailable. Your changes last only in this tab.'
+            : 'Progress stays in this browser on this device. Clearing site data resets it.' }}</p>
+        </aside>
 
-      <aside v-if="next" class="panel" aria-label="Next deadlines">
-        <h2>Next up</h2>
-        <p class="count">{{ upcomingCount }} {{ upcomingCount === 1 ? 'deadline' : 'deadlines' }} coming up</p>
-        <div v-for="(d, i) in nextItems" :key="i" class="mini" :class="'k-' + d.kind">
-          <div class="mini-title">{{ d.title }}</div>
-          <div v-if="d.part" class="mini-part">{{ d.part }}</div>
-          <p v-if="d.note" class="deadline-note">{{ d.note }}</p>
-          <div class="mini-left">{{ left(d) }}</div>
-        </div>
-      </aside>
-    </div>
+        <details v-if="earlier.length" class="earlier">
+          <summary>Earlier deadlines <small>{{ earlier.length }}</small></summary>
+          <DeadlineCard v-for="r in earlier" :key="r.id" :r="r" read-only
+            :kind-label="KINDS[r.kind] || r.kind" :clock-label="clock(r)" />
+        </details>
+      </div>
+    </main>
 
     <footer>
       <p class="made">Made by <a href="https://hi-sarang.vercel.app/" target="_blank" rel="noopener">Sarang</a></p>

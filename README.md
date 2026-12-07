@@ -20,11 +20,12 @@ TDS deadlines are phased. Some questions of a graded assignment close this Sunda
 One line per deadline:
 
 ```xml
-<deadline date="2026-10-25" time="23:59" kind="assignment" title="GA3" part="Questions 1–6" note="Show your working for Question 2." />
+<deadline id="2026-t3-ga3-q1-6" date="2026-10-25" time="23:59" kind="assignment" title="GA3" part="Questions 1–6" note="Show your working for Question 2." />
 ```
 
 | Attribute | Meaning |
 | --- | --- |
+| `id` | Unique checklist ID for this term and phase. Keep it when editing dates or notes. |
 | `date` | `YYYY-MM-DD`, in IST |
 | `time` | `HH:MM`, 24-hour, in IST. Optional, defaults to `23:59`. Note that `11:59` is 11:59 AM |
 | `kind` | `assignment` or `project` |
