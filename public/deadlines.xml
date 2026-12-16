@@ -28,6 +28,7 @@
   <deadline id="2026-t3-project-2-question-form-a-group" date="2026-12-8" time="23:59" kind="project" title="Project 2" part="Question | Form a Group" />
   <deadline id="2026-t3-project-2-question-split-the-marks" date="2026-12-12" time="23:59" kind="project" title="Project 2" part="Question | Split the Marks" note="NOTE: Opens after forming group" />
   <deadline id="deadline-f83141dc-61e0-4b3d-b8d4-a9df0f301212" kind="project" title="Project 2" date="2026-12-13" time="23:59" part="Participation Guess 2"/>
+  <deadline id="deadline-4081739b-23e3-4959-ba2c-5a532cd06aef" kind="project" title="Project 2" date="2026-12-20" time="23:59" part="Participation Guess 3" marks="1"/>
 
 
 
