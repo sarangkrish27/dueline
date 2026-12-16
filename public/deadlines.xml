@@ -39,6 +39,13 @@
   <deadline id="2026-t3-ga4-question-3-session-1" date="2026-11-12" time="21:00" kind="assignment" title="GA4" part="Question 3 | Session 1" />
   <deadline id="2026-t3-ga4-question-3-session-2" date="2026-11-13" time="18:00" kind="assignment" title="GA4" part="Question 3 | Session 2" />
   <deadline id="2026-t3-ga4-question-3-session-3" date="2026-11-14" time="8:00" kind="assignment" title="GA4" part="Question 3 | Session 3" />
+
+    <deadline id="deadline-9a7f9882-c593-4014-9f5c-85362fe4d0b1" kind="assignment" title="GA6" date="2026-12-18" time="23:59" part="Question 3 | Submission window"/>
+  <deadline id="deadline-cc019de7-0fde-4c43-a804-04e6a9358711" kind="assignment" title="GA6" date="2026-02-12" time="23:59" part="Question 3 | Review window" note="Review window: Sat, 19 Dec, 12 PM – Sun, 20 Dec, 11:59 PM IST."/>
+  <deadline id="deadline-57764ade-c8c4-4e8e-858a-7b9d74059429" kind="assignment" title="GA6" date="2026-12-18" time="23:59" part="Question 4 | Submission window"/>
+  <deadline id="deadline-a6f6d22e-1fc7-4199-8ae6-a901eca07d00" kind="assignment" title="GA6" date="2026-12-20" time="23:59" part="Question 4 | Review window" note="Review window: Sat, 19 Dec, 12 PM – Sun, 20 Dec, 11:59 PM IST."/>
+  <deadline id="deadline-ead8d96c-4d06-4e63-9a4d-0fbdbd3575e8" kind="assignment" title="GA6" date="2026-12-18" time="23:59" part="Question 5 | Submission window"/>
+  <deadline id="deadline-c0a4b154-ee02-4c05-8092-54627de0f2ee" kind="assignment" title="GA6" date="2026-12-20" time="23:59" part="Question 5 | Review window" note="Review window: Sat, 19 Dec, 12 PM – Sun, 20 Dec, 11:59 PM IST."/>
   
   <deadline id="2026-t3-ga4-overall-deadline" date="2026-11-15" time="23:59" kind="assignment" title="GA4" part="Overall deadline" />
   <deadline id="2026-t3-ga5-overall-deadline" date="2026-11-27" time="23:59" kind="assignment" title="GA5" part="Overall deadline" />
