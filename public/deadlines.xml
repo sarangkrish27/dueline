@@ -46,6 +46,8 @@
   <deadline id="deadline-a6f6d22e-1fc7-4199-8ae6-a901eca07d00" kind="assignment" title="GA6" date="2026-12-20" time="23:59" part="Question 4 | Review window" note="Review window: Sat, 19 Dec, 12 PM – Sun, 20 Dec, 11:59 PM IST."/>
   <deadline id="deadline-ead8d96c-4d06-4e63-9a4d-0fbdbd3575e8" kind="assignment" title="GA6" date="2026-12-18" time="23:59" part="Question 5 | Submission window"/>
   <deadline id="deadline-c0a4b154-ee02-4c05-8092-54627de0f2ee" kind="assignment" title="GA6" date="2026-12-20" time="23:59" part="Question 5 | Review window" note="Review window: Sat, 19 Dec, 12 PM – Sun, 20 Dec, 11:59 PM IST."/>
+    
+  <deadline id="deadline-ebda8a16-88f3-49e3-87c4-aeffb1bc3fbc" kind="assignment" title="GA 7" date="2026-12-21" time="23:59" part="Overall deadline" marks="11" url="https://exam.sanand.workers.dev/tds-2026-09-ga7"/>
   
   <deadline id="2026-t3-ga4-overall-deadline" date="2026-11-15" time="23:59" kind="assignment" title="GA4" part="Overall deadline" />
   <deadline id="2026-t3-ga5-overall-deadline" date="2026-11-27" time="23:59" kind="assignment" title="GA5" part="Overall deadline" />
