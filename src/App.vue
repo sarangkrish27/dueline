@@ -211,8 +211,8 @@ function toggleTheme() {
           <p v-if="!upcoming.length" class="empty">No upcoming {{ filter === 'all' ? 'deadlines' : filter + ' deadlines' }}.</p>
           <DeadlineCard v-for="(r, i) in upcoming" :key="r.id" :r="r"
             :kind-label="KINDS[r.kind] || r.kind" :clock-label="clock(r)"
-            :urgent="i === 0 && withinDay(r)"
-            :next-label="i === 0 ? 'Next up · ' + left(r) : ''" @change="setCompleted(r.id, true)" />
+            :urgent="withinDay(r)"
+            :next-label="i === 0 || r.date === todayStr ? 'Next up · ' + left(r) : ''" @change="setCompleted(r.id, true)" />
         </section>
 
         <aside class="completed" aria-labelledby="completed-title">

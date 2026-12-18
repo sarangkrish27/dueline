@@ -11,7 +11,7 @@ TDS deadlines are phased. Some questions of a graded assignment close this Sunda
 ## Using the checklist
 
 - **Upcoming** shows unfinished deadlines in IST, soonest first. Yellow marks take-home projects and orange marks graded assignments. Choose **All**, **Assignments**, or **Projects** to filter this list.
-- **Next up** highlights the first deadline in the selected view. Its countdown turns red when 24 hours or less remain.
+- **Next up** highlights every upcoming deadline due today in IST. If none are due today, it highlights the first upcoming deadline in the selected view. Each countdown turns red when 24 hours or less remain.
 - **Mark done** moves that question or phase to **Completed**. If you checked it by mistake, choose **Undo**. It returns to **Upcoming** if it is still open, or to **Earlier deadlines** if its deadline has passed.
 - **Earlier deadlines** is a read-only list of past deadlines you haven’t marked done.
 
