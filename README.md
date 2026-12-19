@@ -12,6 +12,8 @@ single chronological dashboard.
 > Independent student project. Always verify deadlines
 > against official course announcements.
 
+![Dueline dashboard](screenshots/dashboard.png)
+
 ## Why
 
 TDS deadlines are phased. Some questions of a graded assignment close this Sunday, the rest next week, and a single project question can have two phases a few days apart. They are easy to lose track of. Dueline puts them in one list, soonest first, with a "Next up" line and a countdown.
@@ -25,12 +27,41 @@ TDS deadlines are phased. Some questions of a graded assignment close this Sunda
 
 Your checklist is saved in this browser on this device. Clearing the site’s data resets it. Another browser or device has its own checklist.
 
+## Maintenance
+
+Dueline is actively maintained throughout the academic term.
+
+- Monitoring course announcements and deadline changes.
+- Updating assignment schedules and project milestones.
+- Tracking individual question deadlines and review windows.
+- Fixing bugs and improving usability.
+- Incorporating feedback from fellow students.
+
+## Usage statistics
+
+According to Vercel Web Analytics, as of December 19, 2026,
+Dueline recorded the following activity over the last 30 days:
+
+- **Visitors:** 404
+- **Page views:** 567
+
+Analytics tracking was enabled on December 9, 2026.
+
+
 ## How it works
 
 - Vue 3 + Vite, no backend and no database.
 - Deadlines are read in the browser from one XML file, `public/deadlines.xml`.
 - Hosted on Vercel; every push to GitHub redeploys the site.
 - All times are IST.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
 
 ## Editing `deadlines.xml`
 
@@ -54,14 +85,36 @@ Add one element per question or phase inside the `<deadlines>` element in [publi
 
 Commit and push, and Vercel redeploys. Entries with the same title, part, date and time are shown once. An entry with an invalid date or time is skipped, and a warning naming it appears in the browser console.
 
-## Run locally
+## Roadmap
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-```
+- [ ] Deadline reminder notifications
+
+## Contributing
+
+Contributions are welcome!
+
+You can contribute by:
+
+- Reporting incorrect or missing deadlines.
+- Suggesting new features and usability improvements.
+- Improving documentation.
+- Submitting bug fixes and enhancements.
+
+To contribute code, fork the repository, create a new
+branch and submit a pull request describing your changes.
+
+For deadline corrections, please include a reference to
+the official course announcement whenever possible.
+
 
 ## Found an error?
 
-Send a gchat to 24f2005600@ds.study.iitm.ac.in
+If you notice an incorrect or missing deadline, you can:
+
+- [Open a GitHub Issue](https://github.com/sarangkrish27/dueline/issues)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright © 2026 Sarang Balakrishnan.
