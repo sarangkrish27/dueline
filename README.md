@@ -65,25 +65,48 @@ npm run build    # production build in dist/
 
 ## Editing `deadlines.xml`
 
-Add one element per question or phase inside the `<deadlines>` element in [public/deadlines.xml](public/deadlines.xml). When copying an entry to create a new deadline, give the copy a fresh `id`. When rescheduling an existing deadline, keep its original `id` so students retain their progress.
+Add one `<deadline>` element per question, phase, or overall deadline
+inside the `<deadlines>` element in [public/deadlines.xml](public/deadlines.xml).
+
+### Example
 
 ```xml
-<deadline id="2026-t3-ga3-q1-6" date="2026-10-25" time="23:59" kind="assignment" title="GA3" part="Questions 1–6" note="Show your working for Question 2." />
+<deadline
+  id="deadline-ebda8a16-88f3-49e3-87c4-aeffb1bc3fbc"
+  kind="assignment"
+  title="GA 7"
+  date="2026-12-21"
+  time="23:59"
+  part="Overall deadline"
+  marks="11"
+  url="https://exam.sanand.workers.dev/tds-2026-09-ga7"
+/>
 ```
 
-| Attribute | Meaning |
-| --- | --- |
-| `id` | Unique checklist ID for this term and phase. Keep it when editing dates or notes. |
-| `date` | `YYYY-MM-DD`, in IST |
-| `time` | `HH:MM`, 24-hour, in IST. Optional, defaults to `23:59`. Note that `11:59` is 11:59 AM |
-| `kind` | `assignment` or `project` |
-| `title` | e.g. `GA3`, `Project 1` |
-| `part` | which questions or phase (optional) |
-| `note` | optional text shown only for this deadline. Omit it or leave it blank to hide the note |
-| `marks` | Optional mark value displayed on the card |
-| `url` | Optional HTTP or HTTPS course link opened from the card title |
+### Attributes
 
-Commit and push, and Vercel redeploys. Entries with the same title, part, date and time are shown once. An entry with an invalid date or time is skipped, and a warning naming it appears in the browser console.
+| Attribute | Required | Description |
+| --- | --- | --- |
+| `id` | Yes | Unique identifier for each deadline, using the `deadline-<UUID>` format. |
+| `kind` | Yes | Type of deadline. Either `assignment` or `project`. |
+| `title` | Yes | Name of the assignment or project, e.g. `GA 7` or `Project 2`. |
+| `date` | Yes | Deadline date in `YYYY-MM-DD` format (IST). |
+| `time` | Yes | Deadline time in 24-hour `HH:MM` format (IST). |
+| `part` | Yes | Specific question, phase, review window, or overall deadline. |
+| `marks` | No | Marks allocated to the assignment, project, or question. |
+| `url` | No | Direct HTTP or HTTPS link to the corresponding course page. |
+
+### Guidelines
+
+- Generate a new unique `id` when adding a deadline.
+- Preserve the existing `id` when rescheduling or updating a deadline
+  to retain students' checklist progress.
+- All dates and times must follow Indian Standard Time (IST).
+- Use `23:59` for 11:59 PM and `11:59` for 11:59 AM.
+- Omit `marks` and `url` when unavailable.
+
+Commit and push your changes to the main branch. Vercel will
+automatically redeploy the website.
 
 ## Roadmap
 
