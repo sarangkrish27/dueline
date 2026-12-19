@@ -1,8 +1,16 @@
 # Dueline
 
-A small, quiet website that lists upcoming TDS (Tools in Data Science, IIT Madras BS) deadlines in date order: graded assignments, take-home projects, and each question's phase.
+A student-maintained, open-source deadline tracker for the
+Tools in Data Science (TDS) course at IIT Madras BS.
 
-> Not an official IIT Madras or TDS website. Always confirm deadlines on the course pages.
+Dueline consolidates assignment deadlines, project milestones,
+individual question deadlines and peer-review windows into a
+single chronological dashboard.
+
+🌐 [Live Website](https://dueline-tds.vercel.app/)
+
+> Independent student project. Always verify deadlines
+> against official course announcements.
 
 ## Why
 
