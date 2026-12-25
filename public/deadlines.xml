@@ -54,4 +54,5 @@
   <deadline id="2026-t3-ga6-overall-deadline" date="2026-12-20" time="23:59" kind="assignment" title="GA6" part="Overall deadline" />
   <deadline id="2026-t3-project-1-overall-deadline" date="2026-11-17" time="23:59" kind="project" title="Project 1" part="Overall deadline" />
   <deadline id="2026-t3-project-2-overall-deadline" date="2026-12-21" time="23:59" kind="project" title="Project 2" part="Overall deadline" />
+    <deadline id="deadline-eeb33857-2be9-4124-b347-4a3bf1ada524" kind="assignment" title="GA 8" date="2027-01-03" time="23:59" part="Overall deadline"/>
 </deadlines>
