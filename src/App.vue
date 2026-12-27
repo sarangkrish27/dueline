@@ -109,6 +109,31 @@ const todayStr = computed(() => now.value.toLocaleDateString('en-CA', { timeZone
 const dayDiff = (dateStr) =>
   Math.round((Date.parse(dateStr + 'T00:00:00Z') - Date.parse(todayStr.value + 'T00:00:00Z')) / 864e5)
 
+const EXAM_DATE = '2027-01-10'
+const EXAM_START = new Date(`${EXAM_DATE}T00:00:00+05:30`)
+const lastDeadline = computed(() => (items.value.length ? items.value[items.value.length - 1] : null))
+
+const termEnded = computed(() => loaded.value && !error.value && Boolean(lastDeadline.value) && now.value > lastDeadline.value.due)
+
+const lastDeadlineLabel = computed(() => {
+  if (!lastDeadline.value) return ''
+  return lastDeadline.value.due.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ })
+})
+const examBadge = computed(() => {
+  const diffDays = dayDiff(EXAM_DATE)
+  if (diffDays < 0) return ''
+  if (diffDays === 0) return 'End-term exam · Today'
+  const totalMins = Math.max(0, Math.floor((EXAM_START - now.value) / 60000))
+  const days = Math.floor(totalMins / 1440)
+  const hours = Math.floor((totalMins % 1440) / 60)
+  const mins = totalMins % 60
+  const parts = []
+  if (days > 0) parts.push(`${days}d`)
+  if (days > 0 || hours > 0) parts.push(`${hours}h`)
+  parts.push(`${mins}m`)
+  return `End-term exam · 10 Jan · ${parts.join(' ')} left`
+})
+
 const unfinished = computed(() => items.value.filter(d => !completed.value.has(d.id)))
 const upcoming = computed(() => unfinished.value.filter(d => d.due >= now.value && (filter.value === 'all' || d.kind === filter.value)))
 const earlier = computed(() => unfinished.value.filter(d => d.due < now.value).reverse())
@@ -195,10 +220,45 @@ function toggleTheme() {
     <main>
       <header class="masthead">
         <p>Tools in Data Science <span> / </span> IIT Madras BS</p>
-        <h1>What’s due?</h1>
+        <h1>{{ termEnded ? 'That’s a wrap.' : 'What’s due?' }}</h1>
       </header>
 
       <p v-if="error" class="empty">{{ error }}</p>
+      <div v-else-if="loaded && termEnded" class="wrap-view">
+        <div v-if="examBadge" class="wrap-top">
+          <span class="exam-pill">{{ examBadge }}</span>
+        </div>
+        <section class="farewell" aria-labelledby="farewell-title">
+          <h2 id="farewell-title">Thank you for being part of DueLine.</h2>
+          <p>
+            With the final deadline on <strong>{{ lastDeadlineLabel }}</strong> now behind us, all coursework deadlines for this term have officially come to an end.
+          </p>
+          <p>
+            I started DueLine with a simple goal: to bring all TDS deadlines together in one place, so that no one had to worry about missing an important submission. I hope this little project made your semester a bit easier and saved you some last-minute stress.
+          </p>
+          <p>
+            Whether you visited regularly, shared it with your friends, or simply found it useful once, thank you for being here and making this project worthwhile.
+          </p>
+          <p class="farewell-wish">
+            <strong>Wishing everyone the very best for the TDS end-term exam on 10 January!</strong>
+          </p>
+          <p>Here’s to finishing the semester strong.</p>
+          <p class="farewell-sign">— Sarang</p>
+        </section>
+
+        <div v-if="finished.length || earlier.length" class="archive">
+          <details v-if="finished.length" class="earlier">
+            <summary>Your completed deadlines <small>{{ finished.length }}</small></summary>
+            <DeadlineCard v-for="r in finished" :key="r.id" :r="r" done
+              :kind-label="KINDS[r.kind] || r.kind" :clock-label="clock(r)" @change="setCompleted(r.id, false)" />
+          </details>
+          <details v-if="earlier.length" class="earlier">
+            <summary>Past deadlines <small>{{ earlier.length }}</small></summary>
+            <DeadlineCard v-for="r in earlier" :key="r.id" :r="r" read-only
+              :kind-label="KINDS[r.kind] || r.kind" :clock-label="clock(r)" />
+          </details>
+        </div>
+      </div>
       <div v-else-if="loaded" class="board">
         <section class="schedule" aria-labelledby="upcoming-title">
           <div class="section-head">
